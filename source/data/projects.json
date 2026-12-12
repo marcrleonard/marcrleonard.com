@@ -1,12 +1,16 @@
 {
-  "_comment": "Side project cards on the home page. art picks the little illustration on top of the card: timecode | bins | plot | none.",
+  "_comment": "Every side project, listed on /projects. featured: true also shows it as a card in 'in the hopper' on the home page (keep that to 3). status: active | paused | archived. until: the year it stopped, or null if ongoing. url is the project's site; repo is its source (leave out if private). art picks the card illustration for featured projects: timecode | bins | plot | none.",
   "projects": [
     {
       "name": "TimecodeTool",
       "url": "https://timecodetool.com/",
+      "repo": "https://github.com/marcrleonard/TimecodeTool",
       "kind": "cli",
       "since": 2024,
+      "until": null,
+      "status": "active",
       "desc": "My timecode CLI for validation and calculations.",
+      "featured": true,
       "art": "timecode"
     },
     {
@@ -14,15 +18,22 @@
       "url": "https://assetveranda.com",
       "kind": "web app",
       "since": 2023,
+      "until": null,
+      "status": "active",
       "desc": "A media asset management tool for producers and editors.",
+      "featured": true,
       "art": "bins"
     },
     {
       "name": "LineDream",
       "url": "https://linedream.marcrleonard.com",
+      "repo": "https://github.com/marcrleonard/LineDream",
       "kind": "python",
       "since": 2020,
+      "until": null,
+      "status": "active",
       "desc": "My generative art library for Python.",
+      "featured": true,
       "art": "plot"
     }
   ]

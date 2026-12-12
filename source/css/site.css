@@ -218,6 +218,17 @@ section.page-top { padding-top: clamp(32px, 6vw, 80px); }
 .prose th, .prose td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .prose th { font-weight: 650; border-bottom-color: var(--ink); }
 
+/* projects page: every side project, grouped by status, as rows */
+.writing .proj-group { display: flex; align-items: baseline; gap: 12px; margin-top: clamp(36px, 5vw, 56px); font-size: clamp(24px, 2.6vw, 32px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+.writing .proj-group .label { letter-spacing: .08em; }
+.proj-list { list-style: none; margin: 18px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.proj-list li { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; column-gap: 16px; align-items: baseline; padding-block: 18px; border-bottom: 1px solid var(--line); }
+.proj-list .yr { font-family: var(--mono); font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.proj-list.active .yr { color: var(--red); }
+.proj-list h3 { font-size: 19px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.3; }
+.proj-list p { margin-top: 2px; color: var(--muted); font-size: 15px; }
+.proj-list .pl-meta { display: flex; align-items: baseline; gap: 16px; font-size: 15px; font-weight: 500; white-space: nowrap; }
+
 /* page transitions: a plain crossfade. The header and the portrait (home and
    about) are named, so they hold still and only the content around them changes. */
 @view-transition { navigation: auto; }
@@ -255,9 +266,11 @@ section.page-top { padding-top: clamp(32px, 6vw, 80px); }
   .tl-label .yr { grid-row: auto; }
   .tl-label p { grid-column: 1; }
   .skills li { grid-template-columns: 1fr; row-gap: 2px; }
+  .proj-list li { grid-template-columns: 1fr; row-gap: 4px; }
+  .proj-list .pl-meta { margin-top: 6px; }
   .resume-frame iframe { height: 70vh; }
 }
-@media (max-width: 360px) {
+@media (max-width: 430px) {
   /* the logo already goes home, so drop "home" to keep the nav on one line */
   .site-head nav > :first-child { display: none; }
 }

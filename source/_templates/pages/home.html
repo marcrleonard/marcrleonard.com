@@ -30,8 +30,9 @@
     <div class="wrap">
         <div class="sect-head">
             <div><h2 id="h-build">in the hopper</h2><p class="sect-sub">I've always got a handful of side projects going.</p></div>
+            <a href="{{ root }}/projects">All projects</a>
         </div>
-        {{ project_cards(data.projects.projects) }}
+        {{ project_cards(data.projects.projects|selectattr('featured')|list) }}
     </div>
 </section>
 

@@ -1,0 +1,43 @@
+{% extends "page_template.html" %}
+{% from "_macros.html" import icon %}
+{% block title %}Projects · Marc R Leonard{% endblock %}
+{% block description %}Every side project Marc Leonard has going, or has had going: tools for video and timecode, generative art, apps and experiments.{% endblock %}
+
+{% set groups = [
+    ('active', 'active', 'Things I am working on now.'),
+    ('paused', 'on the shelf', 'Parked for now. I will get back to them. Probably.'),
+    ('archived', 'archived', 'Done, retired, or a lesson learned.'),
+] %}
+
+{% block content %}
+<section class="page-top" aria-labelledby="h-projects">
+    <div class="wrap">
+        <div class="panel writing">
+            <span class="label">side projects</span>
+            <h1 id="h-projects">I've always got a handful going.</h1>
+            <p class="sect-sub">Tools, apps, art and experiments I've built outside of work, newest first.</p>
+            {%- for status, heading, blurb in groups %}
+            {%- set items = data.projects.projects|selectattr('status', 'equalto', status)|sort(attribute='since', reverse=True)|list %}
+            {%- if items %}
+            <h2 class="proj-group" id="{{ status }}">{{ heading }} <span class="label">{{ items|length }}</span></h2>
+            <ul class="proj-list {{ status }}">
+                {%- for p in items %}
+                <li>
+                    <span class="yr">{{ p.since }}{% if p.until %}–{{ p.until }}{% elif status == 'active' %} —{% endif %}</span>
+                    <div class="pl-body">
+                        <h3>{% if p.url %}<a href="{{ p.url }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</h3>
+                        <p>{{ p.desc }}</p>
+                    </div>
+                    <div class="pl-meta">
+                        <span class="label">{{ p.kind }}</span>
+                        {%- if p.repo %}<a class="ico-link" href="{{ p.repo }}">{{ icon('github') }}<span>source</span></a>{% endif %}
+                    </div>
+                </li>
+                {%- endfor %}
+            </ul>
+            {%- endif %}
+            {%- endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
