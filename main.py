@@ -81,6 +81,7 @@ pages_nav = [
 	("/", "home", "pages/home.html"),
 	("/about", "about", "pages/about.html"),
 	("/experience", "experience", "pages/experience.html"),
+	("/projects", "projects", "pages/projects.html"),
 	("/odds-ends", "odds & ends", "pages/ponderings.html"),
 ]
 

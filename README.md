@@ -26,7 +26,7 @@ The build fetches the Letterboxd RSS feed. If it can't reach Letterboxd, the bui
 | --- | --- |
 | Blog posts ("odds & ends") | `source/blog/*.md`. Files starting with `_` are skipped. |
 | Experience timeline | `source/data/experience.json` |
-| Side project cards ("in the hopper") | `source/data/projects.json` |
+| Side projects (`/projects`, and the "in the hopper" cards on home) | `source/data/projects.json` |
 | Professional skills | `source/data/skills.json` |
 | About page bio | `source/_templates/pages/about.html` |
 | Home page intro | `source/_templates/pages/home.html` |
@@ -45,7 +45,19 @@ Each job in `experience.json` has a `start` and `end` year. Decimals are fine: `
 
 ### Updating side projects
 
-Each project in `projects.json` has a name, URL, kind, start year and one-line description. `art` picks the small illustration on top of the card: `timecode`, `bins`, `plot`, or `none`.
+Every project in `projects.json` is listed on `/projects`, in file order. To add one, append an entry:
+
+```json
+{
+  "name": "MyThing",
+  "url": "https://mything.example",
+  "repo": "https://github.com/marcrleonard/MyThing",
+  "kind": "cli",
+  "desc": "One line on what it is."
+}
+```
+
+`url` and `repo` are optional (leave `repo` out for private code); the name links to `url`, or to `repo` if there's no site. Add `"featured": true` to also show it as a card in "in the hopper" on the home page; keep that to three, at the top of the file. Featured cards also need `since` (start year) and `art`, the small illustration on top of the card: `timecode`, `dropframe`, `bins`, `plot`, or `none`.
 
 ## Layout
 

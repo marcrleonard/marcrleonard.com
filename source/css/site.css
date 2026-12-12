@@ -106,6 +106,9 @@ section.hero { padding-block: clamp(40px, 7vw, 96px) clamp(32px, 5vw, 64px); }
 
 .art-tct { background: var(--red); color: var(--on-red); font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: clamp(14px, 1.4vw, 17px); line-height: 1.6; }
 .art-tct .sum { border-top: 2px solid currentColor; display: inline-block; padding-top: 3px; margin-top: 3px; font-weight: 500; }
+.art-df { background: var(--paper); border-bottom: 1px solid var(--line); font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: clamp(14px, 1.4vw, 17px); line-height: 1.6; }
+.art-df .skip { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+.art-df .ok { color: var(--red); font-weight: 500; }
 .art-av { background: var(--ink); color: var(--paper); gap: 10px; }
 .art-av .bins { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .art-av .bins span { aspect-ratio: 16 / 9; border-radius: 2px; background: color-mix(in srgb, var(--paper) 16%, transparent); }
@@ -218,6 +221,13 @@ section.page-top { padding-top: clamp(32px, 6vw, 80px); }
 .prose th, .prose td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .prose th { font-weight: 650; border-bottom-color: var(--ink); }
 
+/* projects page: every side project as a plain list */
+.proj-list { list-style: none; margin: clamp(28px, 4vw, 48px) 0 0; padding: 0; border-top: 1px solid var(--line); }
+.proj-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: baseline; padding-block: 18px; border-bottom: 1px solid var(--line); }
+.proj-list h3 { font-size: 19px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.3; }
+.proj-list p { margin-top: 2px; color: var(--muted); font-size: 15px; }
+.proj-list .pl-meta { display: flex; align-items: baseline; gap: 16px; font-size: 15px; font-weight: 500; white-space: nowrap; }
+
 /* page transitions: a plain crossfade. The header and the portrait (home and
    about) are named, so they hold still and only the content around them changes. */
 @view-transition { navigation: auto; }
@@ -255,9 +265,11 @@ section.page-top { padding-top: clamp(32px, 6vw, 80px); }
   .tl-label .yr { grid-row: auto; }
   .tl-label p { grid-column: 1; }
   .skills li { grid-template-columns: 1fr; row-gap: 2px; }
+  .proj-list li { grid-template-columns: 1fr; row-gap: 4px; }
+  .proj-list .pl-meta { margin-top: 6px; }
   .resume-frame iframe { height: 70vh; }
 }
-@media (max-width: 360px) {
+@media (max-width: 430px) {
   /* the logo already goes home, so drop "home" to keep the nav on one line */
   .site-head nav > :first-child { display: none; }
 }

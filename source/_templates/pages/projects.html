@@ -1,0 +1,31 @@
+{% extends "page_template.html" %}
+{% from "_macros.html" import icon %}
+{% block title %}Projects · Marc R Leonard{% endblock %}
+{% block description %}Marc Leonard's side projects: timecode tools, generative art, pen plotting, stickers, apps and a game.{% endblock %}
+
+{% block content %}
+<section class="page-top" aria-labelledby="h-projects">
+    <div class="wrap">
+        <div class="panel writing">
+            <span class="label">side projects</span>
+            <h1 id="h-projects">I've always got a handful going.</h1>
+            <p class="sect-sub">Tools, apps, art and experiments I've built outside of work.</p>
+            <ul class="proj-list">
+                {%- for p in data.projects.projects %}
+                {%- set link = p.url or p.repo %}
+                <li>
+                    <div class="pl-body">
+                        <h3>{% if link %}<a href="{{ link }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</h3>
+                        <p>{{ p.desc }}</p>
+                    </div>
+                    <div class="pl-meta">
+                        <span class="label">{{ p.kind }}</span>
+                        {%- if p.repo %}<a class="ico-link" href="{{ p.repo }}">{{ icon('github') }}<span>source</span></a>{% endif %}
+                    </div>
+                </li>
+                {%- endfor %}
+            </ul>
+        </div>
+    </div>
+</section>
+{% endblock %}

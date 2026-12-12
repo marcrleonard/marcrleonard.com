@@ -14,6 +14,8 @@
     <a class="proj" href="{{ p.url }}">
         {%- if p.art == 'timecode' %}
         <div class="art art-tct" aria-hidden="true"><div>01:00:00:00<br>+ 00:00:10:12<br><span class="sum">= 01:00:10:12</span></div></div>
+        {%- elif p.art == 'dropframe' %}
+        <div class="art art-df" aria-hidden="true"><div>00:00:59;29<br><span class="skip">00:01:00;00</span><br><span class="skip">00:01:00;01</span><br><span class="ok">00:01:00;02</span></div></div>
         {%- elif p.art == 'bins' %}
         <div class="art art-av" aria-hidden="true"><span class="fname">A001_C003.mov</span><div class="bins"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
         {%- elif p.art == 'plot' %}
