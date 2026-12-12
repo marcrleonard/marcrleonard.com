@@ -45,7 +45,7 @@ Each job in `experience.json` has a `start` and `end` year. Decimals are fine: `
 
 ### Updating side projects
 
-Every project in `projects.json` is listed on `/projects`, grouped by `status` (`active`, `paused` or `archived`) and newest first within each group. To add one, append an entry:
+Every project in `projects.json` is listed on `/projects`, in file order. To add one, append an entry:
 
 ```json
 {
@@ -53,14 +53,11 @@ Every project in `projects.json` is listed on `/projects`, grouped by `status` (
   "url": "https://mything.example",
   "repo": "https://github.com/marcrleonard/MyThing",
   "kind": "cli",
-  "since": 2026,
-  "until": null,
-  "status": "active",
   "desc": "One line on what it is."
 }
 ```
 
-`url` and `repo` are optional (leave `repo` out for private code). `until` is the year it stopped, or `null` if it's ongoing. Add `"featured": true` to also show it as a card in "in the hopper" on the home page; keep that to three. For featured projects, `art` picks the small illustration on top of the card: `timecode`, `bins`, `plot`, or `none`.
+`url` and `repo` are optional (leave `repo` out for private code); the name links to `url`, or to `repo` if there's no site. Add `"featured": true` to also show it as a card in "in the hopper" on the home page; keep that to three, at the top of the file. Featured cards also need `since` (start year) and `art`, the small illustration on top of the card: `timecode`, `dropframe`, `bins`, `plot`, or `none`.
 
 ## Layout
 
