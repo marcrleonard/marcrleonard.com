@@ -12,6 +12,13 @@ Thanks for scanning the card! Here's the quick version of how it came together.
 <img src="/img/blog/holiday-card/plotter-closeup.jpg" alt="Close-up of the pen plotter's head drawing our house in black ink on a sheet of four cards.">
 </figure>
 
+## By the numbers
+
+- **18 sheets**, four cards each, for **72 cards**
+- **8,926 paths per sheet**, or about **160,000** in total. A path is one pen-down stroke.
+- **About 2¼ hours per sheet**, or roughly **40 hours** of plotting
+- **3 colors** of ink, and only **about 2 pens** used up along the way
+
 ## What's a pen plotter?
 
 A pen plotter is a robot that draws with a real pen. Two motors move the pen around the page on an X and Y axis, and a small servo lifts it up and puts it down. You give it a vector drawing (an SVG), and it traces every line, one stroke at a time. Nothing on the front of your card is printed: every line is actual ink.
@@ -22,7 +29,7 @@ Both pieces are things I wrote. [LineDream](https://linedream.marcrleonard.com) 
 
 <figure>
 <img src="/img/blog/holiday-card/plot-planner.jpg" alt="PlotPlanner in the browser, showing the card drawing, a finished 6,095-path plot, and the plotter speed and pen settings." loading="lazy">
-<figcaption>One card is 6,095 paths and about an hour and twenty minutes of plotting.</figcaption>
+<figcaption>An early single-card test: 6,095 paths and about an hour and twenty minutes of plotting.</figcaption>
 </figure>
 
 ## One pen per color
