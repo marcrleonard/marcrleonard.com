@@ -210,7 +210,10 @@ section.page-top { padding-top: clamp(32px, 6vw, 80px); }
 .prose li + li { margin-top: .35em; }
 .prose li::marker { color: var(--red); }
 .prose blockquote { margin-inline: 0; padding: 2px 0 2px 20px; border-left: 3px solid var(--red); color: var(--muted); }
-.prose img { border-radius: 6px; height: auto; }
+.prose img, .prose video { border-radius: 6px; height: auto; }
+.prose video { display: block; width: 100%; background: var(--line); }
+.prose figure { margin-inline: 0; }
+.prose figcaption { margin-top: 8px; font-size: 15px; line-height: 1.5; color: var(--muted); }
 .prose hr { border: 0; border-top: 1px solid var(--line); margin-block: 2em; }
 .prose code { font-family: var(--mono); font-size: .86em; background: color-mix(in srgb, var(--ink) 7%, transparent); padding: .12em .36em; border-radius: 4px; }
 .prose pre, .prose .highlight { background: var(--code-bg); color: var(--code-ink); border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; }
